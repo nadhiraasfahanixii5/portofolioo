@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nadhira Asfahani Rosma - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Times New Roman', Times, serif;
+    }
+    
+    .font-handwriting {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 20%, #ffeef8 40%, #f3e5f5 60%, #e8eaf6 80%, #e3f2fd 100%);
+    }
+    
+    .card-pastel {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+    }
+    
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: float 10s ease-in-out infinite;
+      pointer-events: none;
+    }
+    
+    .blob-1 {
+      width: 400px;
+      height: 400px;
+      background: #ffc1e3;
+      top: 5%;
+      left: 5%;
+      animation-delay: 0s;
+    }
+    
+    .blob-2 {
+      width: 350px;
+      height: 350px;
+      background: #e1bee7;
+      top: 40%;
+      right: 5%;
+      animation-delay: 3s;
+    }
+    
+    .blob-3 {
+      width: 300px;
+      height: 300px;
+      background: #b3e5fc;
+      bottom: 10%;
+      left: 15%;
+      animation-delay: 6s;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -30px) rotate(5deg); }
+      66% { transform: translate(-20px, 20px) rotate(-5deg); }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes bounce-gentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    .animate-fade-in {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+    
+    .animate-bounce-gentle {
+      animation: bounce-gentle 3s ease-in-out infinite;
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 50px rgba(255, 105, 180, 0.25);
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff9ac1, #e0aaff);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .skill-bar-container {
+      height: 10px;
+      border-radius: 20px;
+      background: rgba(255, 182, 193, 0.2);
+      overflow: hidden;
+    }
+    
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #ffc1cc, #e0aaff);
+      transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .skill-bar-fill::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+      animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+      to { left: 100%; }
+    }
+    
+    .btn-pastel {
+      background: linear-gradient(135deg, #ffc1cc 0%, #e0aaff 100%);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-pastel::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn-pastel:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    .btn-pastel:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+    }
+    
+    .avatar-container {
+      background: linear-gradient(135deg, #ffc1cc, #e0aaff, #b3e5fc);
+      padding: 6px;
+      border-radius: 50%;
+      position: relative;
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+    
+    .section-title-deco::before,
+    .section-title-deco::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ffc1cc);
+    }
+    
+    .section-title-deco::before {
+      left: -80px;
+      transform: translateY(-50%);
+    }
+    
+    .section-title-deco::after {
+      right: -80px;
+      transform: translateY(-50%) rotate(180deg);
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-left: 40px;
+      padding-bottom: 30px;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: -20px;
+      width: 2px;
+      background: linear-gradient(180deg, #ffc1cc, #e0aaff);
+    }
+    
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      background: #ffc1cc;
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px rgba(255, 193, 204, 0.3);
+    }
+    
+    .timeline-item:last-child::before {
+      display: none;
+    }
+    
+    .portfolio-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff0f5, #f3e5f5);
+    }
+    
+    .portfolio-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255, 193, 204, 0.9), rgba(224, 170, 255, 0.9));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+    
+    .portfolio-card:hover::before {
+      opacity: 1;
+    }
+    
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 2;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .portfolio-card:hover .portfolio-overlay {
+      opacity: 1;
+    }
+    
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+    
+    .contact-card {
+      transition: all 0.3s ease;
+    }
+    
+    .contact-card:hover {
+      transform: scale(1.08) rotate(2deg);
+    }
+    
+    .soft-shadow {
+      box-shadow: 0 10px 40px rgba(255, 105, 180, 0.15);
+    }
+    
+    .achievement-badge {
+      position: relative;
+    }
+    
+    .achievement-badge::before {
+      content: '🌟';
+      position: absolute;
+      top: -15px;
+      right: -10px;
+      font-size: 1.8rem;
+      animation: spin-slow 10s linear infinite;
+    }
+    
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .decorator-heart {
+      position: fixed;
+      font-size: 1.5rem;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    @media (max-width: 768px) {
+      .section-title-deco::before,
+      .section-title-deco::after {
+        width: 30px;
+      }
+      
+      .section-title-deco::before {
+        left: -40px;
+      }
+      
+      .section-title-deco::after {
+        right: -40px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg overflow-auto"><!-- Floating Decorative Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div><!-- Header Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-lg shadow-sm">
+   <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between"><a href="#home" class="flex items-center gap-3"> <img src="https://img.sanishtech.com/u/bb61c833ad462b0173f5391be260a87f.jpg" alt="Nadhira Logo" loading="lazy" class="w-12 h-12 rounded-full object-cover border-2 border-pink-300 shadow-md" onerror="console.error('Image failed to load:', this.src); this.style.background='#ffc1cc'; this.alt='Logo unavailable';"> <span class="font-handwriting text-3xl font-bold text-pink-500" id="nav-name">Portofolio Pribadi</span> </a> <!-- Desktop Navigation -->
+    <div class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-gray-700 font-medium hover:text-pink-500">Home</a> <a href="#about" class="nav-link text-gray-700 font-medium hover:text-pink-500">About</a> <a href="#skills" class="nav-link text-gray-700 font-medium hover:text-pink-500">Skills</a> <a href="#portfolio" class="nav-link text-gray-700 font-medium hover:text-pink-500">Portfolio</a> <a href="#experience" class="nav-link text-gray-700 font-medium hover:text-pink-500">Experience</a> <a href="#contact" class="nav-link text-gray-700 font-medium hover:text-pink-500">Contact</a>
+    </div><!-- Mobile Menu Button --> <button id="menuBtn" class="md:hidden text-pink-500 text-3xl">☰</button>
+   </nav><!-- Mobile Navigation -->
+   <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-72 bg-white/95 backdrop-blur-lg shadow-2xl md:hidden z-50"><button id="closeMenuBtn" class="absolute top-6 right-6 text-pink-500 text-3xl">✕</button>
+    <div class="flex flex-col items-center gap-8 pt-24"><a href="#home" class="mobile-nav-link text-gray-700 font-medium hover:text-pink-500 text-lg">Home</a> <a href="#about" class="mobile-nav-link text-gray-700 font-medium hover:text-pink-500 text-lg">About</a> <a href="#skills" class="mobile-nav-link text-gray-700 font-medium hover:text-pink-500 text-lg">Skills</a> <a href="#portfolio" class="mobile-nav-link text-gray-700 font-medium hover:text-pink-500 text-lg">Portfolio</a> <a href="#experience" class="mobile-nav-link text-gray-700 font-medium hover:text-pink-500 text-lg">Experience</a> <a href="#contact" class="mobile-nav-link text-gray-700 font-medium hover:text-pink-500 text-lg">Contact</a>
+    </div>
+   </div>
+  </header>
+  <main class="relative z-10"><!-- Hero Section -->
+   <section id="home" class="min-h-screen flex items-center justify-center px-4 pt-24 pb-20">
+    <div class="max-w-5xl mx-auto text-center animate-fade-in"><!-- Avatar -->
+     <div class="mb-10 flex justify-center">
+      <div class="avatar-container animate-bounce-gentle"><img src="https://img.sanishtech.com/u/bb61c833ad462b0173f5391be260a87f.jpg" alt="Nadhira Asfahani Rosma" loading="lazy" class="w-44 h-44 rounded-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #ffc1cc, #e0aaff)'; this.alt='Image unavailable';">
+      </div>
+     </div><!-- Greeting & Name -->
+     <p class="text-pink-400 text-xl mb-3 font-handwriting text-3xl" id="hero-greeting">Hi there! I'm</p>
+     <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-800 mb-3" id="display-name">Nadhira Asfahani Rosma</h1>
+     <p class="text-xl text-gray-600 mb-6">Pelajar / Mahasiswa 📚</p><!-- Introduction -->
+     <div class="card-pastel rounded-3xl p-6 md:p-10 mb-10 soft-shadow max-w-3xl mx-auto border-2 border-pink-100">
+      <p class="text-gray-700 text-lg leading-relaxed" id="hero-description">"Hi there! I'm Nadhira. I don't just complete projects; I help you build solutions. I'm here to take the weight off your shoulders and turn your vision into a reality." 💪✨</p>
+     </div><!-- CTA Buttons -->
+     <div class="flex flex-col sm:flex-row gap-5 justify-center items-center"><a href="#portfolio" class="btn-pastel text-white font-semibold py-4 px-10 rounded-full shadow-lg relative z-0"> 🎨 Lihat Portofolio </a> <a href="https://instagram.com/dhiiraa.ar__" target="_blank" rel="noopener noreferrer" class="bg-white text-pink-500 font-semibold py-4 px-10 rounded-full shadow-lg border-2 border-pink-200 hover:bg-pink-50 transition-all hover:scale-105"> 📸 @dhiiraa.ar__ </a>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+     <h2 class="section-title-deco relative text-3xl md:text-5xl font-bold text-center text-gray-800 mb-16" id="about-title">Tentang Saya ���</h2>
+     <div class="card-pastel rounded-3xl p-8 md:p-12 soft-shadow border-2 border-pink-100">
+      <div class="grid md:grid-cols-2 gap-10"><!-- Left Column -->
+       <div>
+        <div class="flex items-center gap-4 mb-5"><span class="text-4xl">🌸</span>
+         <h3 class="text-2xl font-bold text-pink-500">Latar Belakang</h3>
+        </div>
+        <p class="text-gray-700 leading-relaxed mb-5">Halo! Nama saya <strong>Nadhira Asfahani Rosma</strong>. Saya adalah siswa kelas 12 yang punya mimpi besar untuk menjadi orang sukses. I believe learning doesn't only come from school, but also from experiences and challenges along the way.</p>
+        <p class="text-gray-700 leading-relaxed">Selain fokus di akademik, saya juga aktif mengikuti organisasi, and from there, I learn a lot about <strong>teamwork, leadership, and communication</strong>. 🌟</p>
+        <div class="mt-8 bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl p-5">
+         <div class="flex items-center gap-3 mb-3"><span class="text-2xl">⭐</span>
+          <h4 class="font-bold text-gray-800 text-lg">Keunggulan Pribadi</h4>
+         </div>
+         <p class="text-gray-700 mb-3">Bisa menghafal dengan cepat! 🧠✨</p>
+         <div class="space-y-2 text-sm text-gray-600 italic">
+          <p>"Ingatan yang tajam adalah kunci untuk belajar lebih efisien dan efektif."</p>
+          <p>"Kemampuan menghafal cepat membantu saya mengingat detail penting dan menyelesaikan tugas dengan lebih baik."</p>
+          <p>"Dengan daya ingat yang kuat, saya bisa menyerap informasi dengan lebih mudah dan mengaplikasikannya dalam berbagai situasi."</p>
+         </div>
+        </div>
+       </div><!-- Right Column -->
+       <div>
+        <div class="flex items-center gap-4 mb-5"><span class="text-4xl">🎯</span>
+         <h3 class="text-2xl font-bold text-purple-500">Minat &amp; Tujuan</h3>
+        </div>
+        <div class="space-y-4">
+         <div class="card-pastel rounded-2xl p-5 border-2 border-purple-100 card-hover">
+          <div class="flex items-start gap-4"><span class="text-3xl">📱</span>
+           <div>
+            <h4 class="font-bold text-gray-800 mb-2">Konten Kreator</h4>
+            <p class="text-gray-600 text-sm">Berbagi cerita dan menginspirasi melalui konten kreatif yang bermakna.</p>
+           </div>
+          </div>
+         </div>
+         <div class="card-pastel rounded-2xl p-5 border-2 border-blue-100 card-hover">
+          <div class="flex items-start gap-4"><span class="text-3xl">⚖️</span>
+           <div>
+            <h4 class="font-bold text-gray-800 mb-2">Jaksa</h4>
+            <p class="text-gray-600 text-sm">Bercita-cita menjadi jaksa karena ingin berkontribusi menegakkan keadilan, melindungi masyarakat, dan memastikan hukum diterapkan dengan adil. Saya percaya bahwa keadilan adalah fondasi masyarakat yang sejahtera.</p>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="mt-5 bg-gradient-to-r from-blue-50 to-pink-50 rounded-2xl p-5">
+         <div class="flex items-center gap-3 mb-3"><span class="text-2xl">🎓</span>
+          <h4 class="font-bold text-gray-800 text-lg">Pengalaman</h4>
+         </div>
+         <p class="text-gray-700 text-sm">Saat ini pelajar/mahasiswa yang aktif dalam organisasi intra sekolah untuk melatih soft skills seperti komunikasi, kepemimpinan, dan kerja sama tim.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="py-20 px-4 bg-white/20">
+    <div class="max-w-5xl mx-auto">
+     <h2 class="section-title-deco relative text-3xl md:text-5xl font-bold text-center text-gray-800 mb-16">Keahlian 🛠️</h2>
+     <div class="grid lg:grid-cols-2 gap-8"><!-- Hard Skills -->
+      <div class="card-pastel rounded-3xl p-8 soft-shadow border-2 border-pink-100">
+       <div class="flex items-center gap-4 mb-8"><span class="text-4xl">💻</span>
+        <h3 class="text-2xl font-bold text-pink-500">Hard Skills</h3>
+       </div>
+       <div class="space-y-6">
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-gray-700 font-medium">HTML</span> <span class="text-pink-500 font-semibold">75%</span>
+         </div>
+         <div class="skill-bar-container">
+          <div class="skill-bar-fill skill-html" style="width: 0%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-gray-700 font-medium">Desain Grafis (Canva)</span> <span class="text-pink-500 font-semibold">90%</span>
+         </div>
+         <div class="skill-bar-container">
+          <div class="skill-bar-fill skill-canva" style="width: 0%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-gray-700 font-medium">Video Editing (CapCut)</span> <span class="text-pink-500 font-semibold">85%</span>
+         </div>
+         <div class="skill-bar-container">
+          <div class="skill-bar-fill skill-capcut" style="width: 0%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-gray-700 font-medium">Microsoft Excel</span> <span class="text-pink-500 font-semibold">80%</span>
+         </div>
+         <div class="skill-bar-container">
+          <div class="skill-bar-fill skill-excel" style="width: 0%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-gray-700 font-medium">Microsoft Word</span> <span class="text-pink-500 font-semibold">85%</span>
+         </div>
+         <div class="skill-bar-container">
+          <div class="skill-bar-fill skill-word" style="width: 0%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-gray-700 font-medium">Dokumentasi</span> <span class="text-pink-500 font-semibold">90%</span>
+         </div>
+         <div class="skill-bar-container">
+          <div class="skill-bar-fill skill-doc" style="width: 0%;"></div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Soft Skills -->
+      <div class="card-pastel rounded-3xl p-8 soft-shadow border-2 border-purple-100">
+       <div class="flex items-center gap-4 mb-8"><span class="text-4xl">💡</span>
+        <h3 class="text-2xl font-bold text-purple-500">Soft Skills</h3>
+       </div>
+       <div class="grid grid-cols-2 gap-5">
+        <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-6 text-center card-hover border-2 border-pink-200">
+         <div class="text-5xl mb-3">
+          🗣️
+         </div>
+         <p class="font-semibold text-gray-700 text-lg">Komunikasi</p>
+        </div>
+        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 text-center card-hover border-2 border-purple-200">
+         <div class="text-5xl mb-3">
+          🤝
+         </div>
+         <p class="font-semibold text-gray-700 text-lg">Kerja Tim</p>
+        </div>
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 text-center card-hover border-2 border-blue-200">
+         <div class="text-5xl mb-3">
+          ��
+         </div>
+         <p class="font-semibold text-gray-700 text-lg">Kreativitas</p>
+        </div>
+        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 text-center card-hover border-2 border-green-200">
+         <div class="text-5xl mb-3">
+          🎤
+         </div>
+         <p class="font-semibold text-gray-700 text-lg">Public Speaking</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Portfolio Section -->
+   <section id="portfolio" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="section-title-deco relative text-3xl md:text-5xl font-bold text-center text-gray-800 mb-16">Portofolio 🎨</h2>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"><!-- Portfolio Item 1 -->
+      <div class="portfolio-card rounded-3xl overflow-hidden soft-shadow card-hover border-2 border-pink-100">
+       <div class="h-56 bg-gradient-to-br from-pink-100 via-pink-200 to-purple-200 flex items-center justify-center text-7xl">
+        🎬
+       </div>
+       <div class="portfolio-overlay"><span class="text-white text-2xl font-bold mb-3">Video Editing</span>
+        <p class="text-white text-sm">Lihat Karya →</p>
+       </div>
+       <div class="p-6 bg-white">
+        <h3 class="font-bold text-gray-800 text-xl mb-3">Video Editing</h3>
+        <p class="text-gray-600">Editing video kreatif menggunakan CapCut untuk berbagai keperluan konten dan dokumentasi.</p>
+       </div>
+      </div><!-- Portfolio Item 2 -->
+      <div class="portfolio-card rounded-3xl overflow-hidden soft-shadow card-hover border-2 border-purple-100">
+       <div class="h-56 bg-gradient-to-br from-purple-100 via-purple-200 to-blue-200 flex items-center justify-center text-7xl">
+        ��️
+       </div>
+       <div class="portfolio-overlay"><span class="text-white text-2xl font-bold mb-3">Desain Grafis</span>
+        <p class="text-white text-sm">Lihat Karya →</p>
+       </div>
+       <div class="p-6 bg-white">
+        <h3 class="font-bold text-gray-800 text-xl mb-3">Desain Grafis</h3>
+        <p class="text-gray-600">Membuat desain poster, feeds Instagram, dan materi visual lainnya dengan Canva.</p>
+       </div>
+      </div><!-- Portfolio Item 3 -->
+      <div class="portfolio-card rounded-3xl overflow-hidden soft-shadow card-hover border-2 border-blue-100">
+       <div class="h-56 bg-gradient-to-br from-blue-100 via-blue-200 to-green-200 flex items-center justify-center text-7xl">
+        📸
+       </div>
+       <div class="portfolio-overlay"><span class="text-white text-2xl font-bold mb-3">Dokumentasi</span>
+        <p class="text-white text-sm">Lihat Karya →</p>
+       </div>
+       <div class="p-6 bg-white">
+        <h3 class="font-bold text-gray-800 text-xl mb-3">Dokumentasi</h3>
+        <p class="text-gray-600">Dokumentasi profesional berbagai kegiatan sekolah dan organisasi.</p>
+       </div>
+      </div><!-- Portfolio Item 4 -->
+      <div class="portfolio-card rounded-3xl overflow-hidden soft-shadow card-hover border-2 border-yellow-100">
+       <div class="h-56 bg-gradient-to-br from-yellow-100 via-yellow-200 to-pink-200 flex items-center justify-center text-7xl">
+        📊
+       </div>
+       <div class="portfolio-overlay"><span class="text-white text-2xl font-bold mb-3">Data Entry</span>
+        <p class="text-white text-sm">Lihat Karya →</p>
+       </div>
+       <div class="p-6 bg-white">
+        <h3 class="font-bold text-gray-800 text-xl mb-3">Pengolahan Data</h3>
+        <p class="text-gray-600">Mengelola dan mengolah data dengan Microsoft Excel dan Word secara profesional.</p>
+       </div>
+      </div><!-- Portfolio Item 5 -->
+      <div class="portfolio-card rounded-3xl overflow-hidden soft-shadow card-hover border-2 border-green-100">
+       <div class="h-56 bg-gradient-to-br from-pink-100 via-pink-200 to-orange-200 flex items-center justify-center text-7xl">
+        ���
+       </div>
+       <div class="portfolio-overlay"><span class="text-white text-2xl font-bold mb-3">Web Design</span>
+        <p class="text-white text-sm">Lihat Karya →</p>
+       </div>
+       <div class="p-6 bg-white">
+        <h3 class="font-bold text-gray-800 text-xl mb-3">Web Design</h3>
+        <p class="text-gray-600">Membuat tampilan website sederhana dan menarik dengan HTML.</p>
+       </div>
+      </div><!-- Portfolio Item 6 -->
+      <div class="portfolio-card rounded-3xl overflow-hidden soft-shadow card-hover border-2 border-pink-100">
+       <div class="h-56 bg-gradient-to-br from-purple-100 via-purple-200 to-pink-200 flex items-center justify-center text-7xl">
+        🎤
+       </div>
+       <div class="portfolio-overlay"><span class="text-white text-2xl font-bold mb-3">MC &amp; Speaking</span>
+        <p class="text-white text-sm">Lihat Karya →</p>
+       </div>
+       <div class="p-6 bg-white">
+        <h3 class="font-bold text-gray-800 text-xl mb-3">MC &amp; Public Speaking</h3>
+        <p class="text-gray-600">Pengalaman sebagai MC dan pembicara di berbagai acara sekolah.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Experience Section -->
+   <section id="experience" class="py-20 px-4 bg-white/20">
+    <div class="max-w-5xl mx-auto">
+     <h2 class="section-title-deco relative text-3xl md:text-5xl font-bold text-center text-gray-800 mb-16">Pengalaman &amp; Prestasi 🏆</h2>
+     <div class="grid lg:grid-cols-2 gap-8"><!-- Education -->
+      <div class="card-pastel rounded-3xl p-8 soft-shadow border-2 border-pink-100">
+       <div class="flex items-center gap-4 mb-8"><span class="text-4xl">🎓</span>
+        <h3 class="text-2xl font-bold text-pink-500">Pendidikan</h3>
+       </div>
+       <div class="space-y-1">
+        <div class="timeline-item">
+         <h4 class="font-bold text-gray-800 text-lg">SMAN 1 Subang</h4>
+         <p class="text-gray-600">2023 - 2026</p>
+        </div>
+        <div class="timeline-item">
+         <h4 class="font-bold text-gray-800 text-lg">SMP IT Alamy</h4>
+         <p class="text-gray-600">Lulus 2023</p>
+        </div>
+        <div class="timeline-item">
+         <h4 class="font-bold text-gray-800 text-lg">SDN Nusa Indah</h4>
+         <p class="text-gray-600">3 Tahun</p>
+        </div>
+        <div class="timeline-item">
+         <h4 class="font-bold text-gray-800 text-lg">SDN Dr Satiman</h4>
+         <p class="text-gray-600">3 Tahun</p>
+        </div>
+       </div>
+      </div><!-- Organization -->
+      <div class="card-pastel rounded-3xl p-8 soft-shadow border-2 border-purple-100">
+       <div class="flex items-center gap-4 mb-8"><span class="text-4xl">👥</span>
+        <h3 class="text-2xl font-bold text-purple-500">Pengalaman Organisasi</h3>
+       </div>
+       <div class="space-y-3">
+        <div class="bg-gradient-to-r from-pink-50 to-pink-100 rounded-xl p-4 border-l-4 border-pink-400">
+         <p class="font-semibold text-gray-700">🌟 OSIS SMP - Sekbid 1</p>
+        </div>
+        <div class="bg-gradient-to-r from-purple-50 to-purple-100 rounded-xl p-4 border-l-4 border-purple-400">
+         <p class="font-semibold text-gray-700">🌟 OSIS SMA - Sekbid 5</p>
+        </div>
+        <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-4 border-l-4 border-blue-400">
+         <p class="font-semibold text-gray-700">��� Panitia LDKS &amp; MPLS</p>
+        </div>
+        <div class="bg-gradient-to-r from-green-50 to-green-100 rounded-xl p-4 border-l-4 border-green-400">
+         <p class="font-semibold text-gray-700">🎤 MC Pesantren Kilat</p>
+        </div>
+        <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-xl p-4 border-l-4 border-yellow-400">
+         <p class="font-semibold text-gray-700">📖 Tilawati &amp; PJ Tadarus</p>
+        </div>
+        <div class="bg-gradient-to-r from-orange-50 to-orange-100 rounded-xl p-4 border-l-4 border-orange-400">
+         <p class="font-semibold text-gray-700">📸 Panitia Dokumentasi</p>
+        </div>
+        <div class="bg-gradient-to-r from-red-50 to-red-100 rounded-xl p-4 border-l-4 border-red-400">
+         <p class="font-semibold text-gray-700">������� Sekretaris Ekstrakurikuler</p>
+        </div>
+        <div class="bg-gradient-to-r from-indigo-50 to-indigo-100 rounded-xl p-4 border-l-4 border-indigo-400">
+         <p class="font-semibold text-gray-700">🏃 Panitia Lomba Gerimys</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Achievements -->
+     <div class="mt-8 card-pastel rounded-3xl p-8 soft-shadow border-2 border-yellow-100">
+      <div class="flex items-center gap-4 mb-8"><span class="text-4xl">🏆</span>
+       <h3 class="text-2xl font-bold text-pink-500">Prestasi</h3>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+       <div class="achievement-badge bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-2xl p-5 card-hover border-2 border-yellow-300">
+        <div class="flex items-start gap-3"><span class="text-4xl">🥇</span>
+         <div>
+          <h4 class="font-bold text-gray-800">Juara 1 MTQ SMP</h4>
+          <p class="text-gray-600 text-sm">Tingkat Komisariat Subang</p>
+         </div>
+        </div>
+       </div>
+       <div class="achievement-badge bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl p-5 card-hover border-2 border-orange-300">
+        <div class="flex items-start gap-3"><span class="text-4xl">🥉</span>
+         <div>
+          <h4 class="font-bold text-gray-800">Juara 3 MTQ SMP</h4>
+          <p class="text-gray-600 text-sm">Tingkat Kabupaten Subang</p>
+         </div>
+        </div>
+       </div>
+       <div class="achievement-badge bg-gradient-to-br from-pink-100 to-pink-200 rounded-2xl p-5 card-hover border-2 border-pink-300">
+        <div class="flex items-start gap-3"><span class="text-4xl">🥉</span>
+         <div>
+          <h4 class="font-bold text-gray-800">Juara 3 Lomba MTQ</h4>
+          <p class="text-gray-600 text-sm">Acara Isra Mi'raj</p>
+         </div>
+        </div>
+       </div>
+       <div class="achievement-badge bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl p-5 card-hover border-2 border-purple-300">
+        <div class="flex items-start gap-3"><span class="text-4xl">⭐</span>
+         <div>
+          <h4 class="font-bold text-gray-800">Nilai Sangat Baik</h4>
+          <p class="text-gray-600 text-sm">Sidang Final Project SMP</p>
+         </div>
+        </div>
+       </div>
+       <div class="achievement-badge bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl p-5 card-hover border-2 border-blue-300">
+        <div class="flex items-start gap-3"><span class="text-4xl">📚</span>
+         <div>
+          <h4 class="font-bold text-gray-800">Akademik Terbaik</h4>
+          <p class="text-gray-600 text-sm">Peringkat 2 SMP</p>
+         </div>
+        </div>
+       </div>
+       <div class="achievement-badge bg-gradient-to-br from-green-100 to-green-200 rounded-2xl p-5 card-hover border-2 border-green-300">
+        <div class="flex items-start gap-3"><span class="text-4xl">🎯</span>
+         <div>
+          <h4 class="font-bold text-gray-800">Siswa Eligible</h4>
+          <p class="text-gray-600 text-sm">SMA</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+     <h2 class="section-title-deco relative text-3xl md:text-5xl font-bold text-center text-gray-800 mb-16">Hubungi Saya 📬</h2>
+     <div class="card-pastel rounded-3xl p-8 md:p-12 soft-shadow border-2 border-pink-100">
+      <div class="grid sm:grid-cols-3 gap-6 mb-10"><!-- Email --> <a href="mailto:nadhiraasfahani29@gmail.com" class="contact-card bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-6 text-center block border-2 border-pink-200">
+        <div class="text-6xl mb-4">
+         📧
+        </div><h3 class="font-bold text-gray-800 mb-2 text-lg">Email</h3><p class="text-gray-600 text-sm break-all">nadhiraasfahani29@gmail.com</p></a> <!-- WhatsApp --> <a href="https://wa.me/6281212466244" target="_blank" rel="noopener noreferrer" class="contact-card bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 text-center block border-2 border-green-200">
+        <div class="text-6xl mb-4">
+         💬
+        </div><h3 class="font-bold text-gray-800 mb-2 text-lg">WhatsApp</h3><p class="text-gray-600 text-sm">081212466244</p></a> <!-- Instagram --> <a href="https://instagram.com/dhiiraa.ar__" target="_blank" rel="noopener noreferrer" class="contact-card bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 text-center block border-2 border-purple-200">
+        <div class="text-6xl mb-4">
+         📸
+        </div><h3 class="font-bold text-gray-800 mb-2 text-lg">Instagram</h3><p class="text-gray-600 text-sm">@dhiiraa.ar__</p></a>
+      </div><!-- Contact Form -->
+      <div class="pt-8 border-t-2 border-dashed border-pink-200">
+       <h3 class="text-2xl font-bold text-center text-gray-800 mb-8 font-handwriting">✉️ Kirim Pesan Langsung</h3>
+       <form id="contactForm" class="space-y-5">
+        <div><label for="name" class="block text-gray-700 font-semibold mb-2">Nama Lengkap</label> <input type="text" id="name" placeholder="Masukkan nama kamu..." class="w-full px-5 py-4 rounded-2xl border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-all bg-white">
+        </div>
+        <div><label for="email" class="block text-gray-700 font-semibold mb-2">Email</label> <input type="email" id="email" placeholder="email@contoh.com" class="w-full px-5 py-4 rounded-2xl border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-all bg-white">
+        </div>
+        <div><label for="message" class="block text-gray-700 font-semibold mb-2">Pesan</label> <textarea id="message" rows="5" placeholder="Tulis pesanmu di sini..." class="w-full px-5 py-4 rounded-2xl border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-all bg-white resize-none"></textarea>
+        </div><button type="submit" class="btn-pastel w-full text-white font-bold py-4 px-8 rounded-full shadow-lg text-lg relative z-0"> 🚀 Kirim Pesan Sekarang </button>
+       </form>
+       <div id="formMessage" class="mt-6 p-5 text-center text-green-700 font-semibold bg-green-50 rounded-2xl border-2 border-green-200 hidden">
+        ����� Pesan berhasil terkirim! Terima kasih sudah menghubungi saya! 💕
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main><!-- Footer -->
+  <footer class="relative z-10 bg-white/70 backdrop-blur-lg py-10 px-4 mt-10">
+   <div class="max-w-5xl mx-auto text-center"><!-- Social Links -->
+    <div class="flex justify-center gap-8 mb-6"><a href="mailto:nadhiraasfahani29@gmail.com" class="text-4xl hover:scale-125 transition-transform">📧</a> <a href="https://wa.me/6281212466244" target="_blank" rel="noopener noreferrer" class="text-4xl hover:scale-125 transition-transform">💬</a> <a href="https://instagram.com/dhiiraa.ar__" target="_blank" rel="noopener noreferrer" class="text-4xl hover:scale-125 transition-transform">📸</a>
+    </div><!-- Decorative Line -->
+    <div class="flex justify-center gap-3 mb-5"><span class="text-pink-400 text-2xl">✿</span> <span class="text-purple-400 text-2xl">✿</span> <span class="text-blue-400 text-2xl">✿</span> <span class="text-pink-400 text-2xl">✿</span> <span class="text-purple-400 text-2xl">✿</span>
+    </div><!-- Copyright -->
+    <p class="text-gray-700 font-medium text-lg" id="footer-copyright">© Nadhira Asfahani Rosma – 2026</p>
+    <p class="text-gray-500 mt-2 font-handwriting text-xl">Made with 💕 and lots of ☕</p>
+   </div>
+  </footer>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      site_name: 'Portofolio Pribadi',
+      hero_greeting: 'Hi there! I\'m',
+      hero_description: '"Hi there! I\'m Nadhira. I don\'t just complete projects; I help you build solutions. I\'m here to take the weight off your shoulders and turn your vision into a reality." 💪✨',
+      about_title: 'Tentang Saya 💕',
+      copyright_text: '© Nadhira Asfahani Rosma – 2026',
+      background_color: '#fff0f5',
+      surface_color: '#ffffff',
+      text_color: '#374151',
+      primary_color: '#ffc1cc',
+      accent_color: '#e0aaff',
+      font_family: 'Times New Roman',
+      font_size: 16
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const cfg = { ...defaultConfig, ...config };
+          
+          // Update text content
+          const navName = document.getElementById('nav-name');
+          const heroGreeting = document.getElementById('hero-greeting');
+          const heroDescription = document.getElementById('hero-description');
+          const aboutTitle = document.getElementById('about-title');
+          const footerCopyright = document.getElementById('footer-copyright');
+          
+          if (navName) navName.textContent = cfg.site_name;
+          if (heroGreeting) heroGreeting.textContent = cfg.hero_greeting;
+          if (heroDescription) heroDescription.textContent = cfg.hero_description;
+          if (aboutTitle) aboutTitle.textContent = cfg.about_title;
+          if (footerCopyright) footerCopyright.textContent = cfg.copyright_text;
+          
+          // Update font
+          const fontFamily = `${cfg.font_family}, sans-serif`;
+          document.body.style.fontFamily = fontFamily;
+          
+          // Update font size proportionally
+          const baseSize = cfg.font_size;
+          document.querySelectorAll('h1').forEach(el => el.style.fontSize = `${baseSize * 2.5}px`);
+          document.querySelectorAll('h2').forEach(el => el.style.fontSize = `${baseSize * 2}px`);
+          document.querySelectorAll('h3').forEach(el => el.style.fontSize = `${baseSize * 1.25}px`);
+          document.querySelectorAll('p, span, a, label, li').forEach(el => {
+            if (!el.closest('h1, h2, h3, h4')) {
+              el.style.fontSize = `${baseSize}px`;
+            }
+          });
+          
+          // Update background
+          document.body.style.background = cfg.background_color;
+          
+          // Update cards
+          document.querySelectorAll('.card-pastel').forEach(card => {
+            card.style.background = `${cfg.surface_color}dd`;
+          });
+          
+          // Update text color
+          document.querySelectorAll('.text-gray-700, .text-gray-800').forEach(el => {
+            el.style.color = cfg.text_color;
+          });
+          
+          // Update button gradients
+          document.querySelectorAll('.btn-pastel').forEach(btn => {
+            btn.style.background = `linear-gradient(135deg, ${cfg.primary_color} 0%, ${cfg.accent_color} 100%)`;
+          });
+          
+          // Update skill progress bars
+          document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+            bar.style.background = `linear-gradient(90deg, ${cfg.primary_color}, ${cfg.accent_color})`;
+          });
+        },
+        mapToCapabilities: (config) => {
+          const cfg = { ...defaultConfig, ...config };
+          return {
+            recolorables: [
+              {
+                get: () => cfg.background_color,
+                set: (value) => {
+                  cfg.background_color = value;
+                  if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => cfg.surface_color,
+                set: (value) => {
+                  cfg.surface_color = value;
+                  if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: () => cfg.text_color,
+                set: (value) => {
+                  cfg.text_color = value;
+                  if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => cfg.primary_color,
+                set: (value) => {
+                  cfg.primary_color = value;
+                  if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+                }
+              },
+              {
+                get: () => cfg.accent_color,
+                set: (value) => {
+                  cfg.accent_color = value;
+                  if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => cfg.font_family,
+              set: (value) => {
+                cfg.font_family = value;
+                if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => cfg.font_size,
+              set: (value) => {
+                cfg.font_size = value;
+                if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          };
+        },
+        mapToEditPanelValues: (config) => {
+          const cfg = { ...defaultConfig, ...config };
+          return new Map([
+            ['site_name', cfg.site_name],
+            ['hero_greeting', cfg.hero_greeting],
+            ['hero_description', cfg.hero_description],
+            ['about_title', cfg.about_title],
+            ['copyright_text', cfg.copyright_text]
+          ]);
+        }
+      });
+    }
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('active');
+      });
+    }
+    
+    if (closeMenuBtn && mobileMenu) {
+      closeMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+    }
+    
+    // Close mobile menu when clicking a link
+    if (mobileMenu) {
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('active');
+        });
+      });
+    }
+    
+    // Contact form handling
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    
+    if (contactForm && formMessage) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+        
+        if (name && email && message) {
+          formMessage.classList.remove('hidden');
+          contactForm.reset();
+          
+          setTimeout(() => {
+            formMessage.classList.add('hidden');
+          }, 5000);
+        }
+      });
+    }
+    
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const target = document.querySelector(targetId);
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+    
+    // Animate skill bars on scroll
+    const observerOptions = {
+      threshold: 0.3,
+      rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const skillBar = entry.target;
+          if (skillBar.classList.contains('skill-html')) skillBar.style.width = '75%';
+          if (skillBar.classList.contains('skill-canva')) skillBar.style.width = '90%';
+          if (skillBar.classList.contains('skill-capcut')) skillBar.style.width = '85%';
+          if (skillBar.classList.contains('skill-excel')) skillBar.style.width = '80%';
+          if (skillBar.classList.contains('skill-word')) skillBar.style.width = '85%';
+          if (skillBar.classList.contains('skill-doc')) skillBar.style.width = '90%';
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+      skillObserver.observe(bar);
+    });
+    
+    // Fade in animation on scroll
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    
+    document.querySelectorAll('.card-hover').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(40px)';
+      card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+      fadeObserver.observe(card);
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c8afa37866fe793',t:'MTc3MDIxNjU5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
